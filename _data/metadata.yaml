@@ -30,12 +30,14 @@ knowledge_graph:
     - "https://esthesis.org/"
     - "https://www.youtube.com/@whitestonepublications6661"
     - "https://works.hcommons.org/collections/whitestone"
+    - "https://beep.town/@whitestone"
 metasocial: 
   twitter: "https://x.com/user"
   twitteruser: "@user"
   tweetuser: "@user"
   facebook: "https://fb.com/user"
   mastodon: "@esthesis@mastodon.social"
+  fediverse: "@whitestone@beep.town"
   bluesky: "https://bsky.app/profile/jcrt.org"
 
 favicon: /images/esthesis-fav.png
