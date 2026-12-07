@@ -32,10 +32,10 @@ knowledge_graph:
     - "https://works.hcommons.org/collections/whitestone"
     - "https://beep.town/@whitestone"
 metasocial: 
-  twitter: "https://x.com/user"
-  twitteruser: "@user"
-  tweetuser: "@user"
-  facebook: "https://fb.com/user"
+  twitter: "https://x.com/jourculreltheor"
+  twitteruser: "@jourculreltheor"
+  tweetuser: "@jourculreltheor"
+  facebook: "https://www.facebook.com/religioustheory"
   mastodon: "@esthesis@mastodon.social"
   fediverse: "@whitestone@beep.town"
   bluesky: "https://bsky.app/profile/jcrt.org"
@@ -150,10 +150,10 @@ footer:
       url: "/feed/feed.xml"
     - icon: "fab fa-facebook"
       title: "Facebook"
-      url: "https://facebook.com"
+      url: "https://www.facebook.com/religioustheory"
     - icon: "fab fa-twitter"
       title: "Twitter"
-      url: "https://twitter.com"
+      url: "https://x.com/jourculreltheor"
 
 # Widgets
 widgets:

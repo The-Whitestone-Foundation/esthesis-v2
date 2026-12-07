@@ -220,6 +220,8 @@ img,iframe {max-width:100%;}
     display: none;
 }
 footer a {color: inherit;}
+/* Font Awesome glyphs and the inline fediverse SVG share one 14px box */
+footer i.icon, footer a[rel="me"] svg {display: inline-block; width: 14px; height: 14px; font-size: 14px; line-height: 14px; text-align: center; vertical-align: middle;}
 
 .icon-svg {
     width: 1.25em;
