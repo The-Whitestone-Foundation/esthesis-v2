@@ -16,12 +16,15 @@ layout: base.njk
                 </nav>
                 
                 <h2 class="text-uppercase text-hero-posts fw-bold p-name" data-pagefind-meta="title" data-pagefind-weight="7.0">{{ title }}</h2>
-                {% if description %}<h3 class="lead my-3">{{ description }}</h3>{% endif %}
-                <p class="small">{{ page.date | readableDate }}</p>
+                {% if description %}<h3 class="lead my-3 p-summary">{{ description }}</h3>{% endif %}
+                <p class="small"><time class="dt-published" datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+                <a class="u-url" href="{{ canonical_url or (page.url | absUrl(metadata.url | baseUrl)) }}" hidden></a>
+                {% if image %}<a class="u-photo" href="{{ image }}" hidden></a>{% endif %}
+                {% for cat in categories %}<span class="p-category" hidden>{{ cat | displayName }}</span>{% endfor %}
             </div>
         </div>
 
-        <div class="col-md-8 p-3 p-md-5 col-scrollable e-content">
+        <div class="col-md-8 p-3 p-md-5 col-scrollable">
             <div class="mb-5" data-pagefind-ignore>
                 <a href="/archive/" class="text-body-secondary text-decoration-none"><i class="fas fa-arrow-left me-2"></i> Back</a>
             </div>
@@ -35,7 +38,7 @@ layout: base.njk
             </div>
             {% endif %}
 
-            <article class="post-article fs-5">
+            <article class="post-article fs-5 e-content">
                 {% if description %}<p class="visually-hidden" data-pagefind-meta="description">{{ description }}</p>{% endif %}
                 {{ contentWithIDs | safe }}
             </article>
@@ -43,13 +46,13 @@ layout: base.njk
             <div class="mt-5 pt-5 border-top small">
                 <p><strong>Tags:</strong> 
                     {% for tag in tags %}{% if tag != "posts" %}
-                        <a href="/tags/{{ tag | slugify }}/" class="badge text-bg-light border text-decoration-none me-1">{{ tag | displayName }}</a>
+                        <a href="/tags/{{ tag | slugify }}/" class="badge text-bg-light border text-decoration-none me-1 p-category">{{ tag | displayName }}</a>
                     {% endif %}{% endfor %}
                 </p>
-               {% if author %}
-                    <p  class="p-author h-card">By <span class="fw-bold">
-                        <a href="/contributor/{{ author | slugify }}/" 
-                        class="text-decoration-none text-body-secondary p-name u-url">{{ author }}</a></span></p>
+               {% set postAuthors = author | parseAuthors(collections.all) %}
+               {% if postAuthors.length %}
+                    <p>By {% for a in postAuthors %}<span class="p-author h-card"><span class="fw-bold"><a href="/contributor/{{ a.slug }}/"
+                        class="text-decoration-none text-body-secondary p-name u-url">{{ a.name }}</a></span>{% if a.image %}<a class="u-photo" href="{{ a.image }}" hidden></a>{% endif %}</span>{% if not loop.last %}; {% endif %}{% endfor %}</p>
                 {% endif %}
             </div>
 

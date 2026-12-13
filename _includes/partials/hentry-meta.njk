@@ -1,0 +1,3 @@
+{#- Hidden h-entry properties for a list item; expects `post`. -#}
+{%- set mfAuthors = (post.data.author or post.data.authors) | parseAuthors(collections.all) -%}
+<span hidden><a class="u-url" href="{{ post.url | absUrl(metadata.url | baseUrl) }}"></a><time class="dt-published" datetime="{{ post.date | isoDate }}"></time>{% for a in mfAuthors %}<span class="p-author h-card"><a class="p-name u-url" href="/contributor/{{ a.slug }}/">{{ a.name }}</a>{% if a.image %}<a class="u-photo" href="{{ a.image }}"></a>{% endif %}</span>{% endfor %}</span>

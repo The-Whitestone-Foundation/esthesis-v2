@@ -10,7 +10,7 @@ permalink: "/categories/{{ category | slugify }}/"
 
 <section class="container py-5">
     <div class="row">
-        <div class="col-md-10 mx-auto">
+        <div class="col-md-10 mx-auto h-feed">
             <header class="mb-5 border-bottom pb-4">
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb mb-2">
@@ -18,7 +18,7 @@ permalink: "/categories/{{ category | slugify }}/"
                         <li class="breadcrumb-item active" aria-current="page">{{ category | formatCategoryTag }}</li>
                     </ol>
                 </nav>
-                <h2 class="display-5 fw-bold mb-2" data-pagefind-meta="title" data-pagefind-weight="6.0">
+                <h2 class="display-5 fw-bold mb-2 p-name" data-pagefind-meta="title" data-pagefind-weight="6.0">
                     <span class="text-body-secondary fw-light">Category:</span> {{ category | displayName }}
                 </h2>
             </header>
@@ -29,7 +29,8 @@ permalink: "/categories/{{ category | slugify }}/"
                 {% for post in catPosts %}
                     {% set contributorData = collections.contributor | getContributor(post.data.authors) %}
 
-                    <article class="col-md-6 mb-4">
+                    <article class="col-md-6 mb-4 h-entry">
+                        {% include "partials/hentry-meta.njk" %}
                         <div class="card h-100 border-0 shadow-sm overflow-hidden">
                             <a href="{{ post.url }}">
                                 <img src="{{ post.data.image or metadata.image }}" 
@@ -39,13 +40,13 @@ permalink: "/categories/{{ category | slugify }}/"
                             </a>
                             
                             <div class="card-body p-4">
-                                <h2 class="h4 card-title mb-3">
+                                <h2 class="h4 card-title mb-3 p-name">
                                     <a href="{{ post.url }}" class="text-decoration-none  hover-primary">
                                         {{ post.data.title }}
                                     </a>
                                 </h2>
                                 
-                                <p class="card-text text-body-secondary small mb-4">
+                                <p class="card-text text-body-secondary small mb-4 p-summary">
                                     {{ post.data.description | truncate(110) }}
                                 </p>
                                 

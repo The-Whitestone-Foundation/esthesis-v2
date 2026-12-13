@@ -8,15 +8,16 @@ pagination:
 permalink: "/tags/{{ tag | slugify }}/"
 ---
 <section class="container-fluid">
-<div class="col-md-10 mx-auto">
+<div class="col-md-10 mx-auto h-feed">
 
-<h1 class="mb-5 fw-bold text-uppercase" data-pagefind-meta="title" data-pagefind-weight="1">Tag: {{ tag | displayName }}</h1>
+<h1 class="mb-5 fw-bold text-uppercase p-name" data-pagefind-meta="title" data-pagefind-weight="1">Tag: {{ tag | displayName }}</h1>
 
 
 <div class="row" data-pagefind-ignore="all">
     {% set posts = collections.all | filterByTag(tag) | reverse %}
     {% for post in posts %}
-    <article class="col-md-4 p-3 mb-4 d-flex flex-column">
+    <article class="col-md-4 p-3 mb-4 d-flex flex-column h-entry">
+    {% include "partials/hentry-meta.njk" %}
         <div class="img-post-list mb-3">
             <a href="{{ post.url }}">
                 <img class="img-fluid post-list-image rounded shadow-sm" 
@@ -31,9 +32,9 @@ permalink: "/tags/{{ tag | slugify }}/"
                 <p class="text-danger-emphasis fw-semibold mb-1 small">
                     {{ post.data.categories[0] | displayName | default('Uncategorized') }}
                 </p>
-                <h4 class="text-body-emphasis fw-bold mb-2">{{ post.data.title }}</h4>
+                <h4 class="text-body-emphasis fw-bold mb-2 p-name">{{ post.data.title }}</h4>
                 {% if post.data.description %}
-                <div class="text-body-secondary small mb-3">
+                <div class="text-body-secondary small mb-3 p-summary">
                     {{ post.data.description | truncate(120) }}
                 </div>
                 {% endif %}

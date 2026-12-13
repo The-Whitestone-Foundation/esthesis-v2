@@ -4,23 +4,23 @@ layout: base.njk
 {% include "partials/hero.njk" %}
 {% include "partials/nav.njk" %}
 
-<section class="container py-5 h-entry">
+<section class="container py-5">
     <div class="col-md-10 mx-auto">
      
         
-        <div class="row g-4 e-content">
+        <div class="row g-4">
             {% for person in contributors %}
             <article class="col-6 col-md-3 mb-5">
-                <div class="contributor-card h-100 p-author h-card">
+                <div class="contributor-card h-100 h-card">
                     <a href="/contributor/{{ person.fileSlug }}/" 
-                    class="text-decoration-none p-name u-url">
+                    class="text-decoration-none u-url">
                         <div class="ratio ratio-1x1 mb-3">
                             <img src="{{ person.data.image or metadata.image }}" 
                                  alt="{{ person.data.name or person.data.title }}"
-                                 class="rounded-3 object-fit-cover grayscale-hover"
+                                 class="rounded-3 object-fit-cover grayscale-hover u-photo"
                                  style="transition: filter 0.3s ease;">
                         </div>
-                        <h3 class="fw-bold h4 mb-1">{{ person.data.name or person.data.title }}</h3>
+                        <h3 class="p-name fw-bold h4 mb-1">{{ person.data.name or person.data.title }}</h3>
                         <p class="small text-uppercase letter-spacing-1">
                             {{ person.data.role or person.data.affiliation or 'Author' }}
                         </p>

@@ -1,13 +1,13 @@
 ---
 layout: base.njk
 ---
-<div class="container h-entry">
+<div class="container h-card">
     <div class="col-md-8 mx-auto text-center mt-5 mb-4">
        {% set contributorName = name or title %}
        {% if image or metadata.image %}
     <img src="{{ image or metadata.image }}" 
          alt="Profile Picture of {{ contributorName }}" 
-         class="rounded-circle object-fit-cover border" 
+         class="{% if image %}u-photo {% endif %}rounded-circle object-fit-cover border" 
          width="90" 
          height="90"
          style="aspect-ratio: 1/1;">
@@ -17,7 +17,8 @@ layout: base.njk
             {% if page.fileSlug == "editors" %}
               {% set contributorTitleWeight = 5.0 %}
             {% endif %}
-            <h2 class="mb-0" data-pagefind-meta="title" 
+            <a class="u-url u-uid" href="{{ canonical_url or (page.url | absUrl(metadata.url | baseUrl)) }}" hidden></a>
+            <h2 class="mb-0 p-name" data-pagefind-meta="title" 
             data-pagefind-weight="{{ contributorTitleWeight }}">{{ contributorName }}</h2>
             {% if description %}<p class="visually-hidden" data-pagefind-meta="description">{{ description }}</p>{% endif %}
             {% if role %}
@@ -33,7 +34,7 @@ layout: base.njk
         </div>
     </div>   
     <div class="p-3 text-center col-md-8 mx-auto">
-        <div class="contributor-bio e-content">
+        <div class="contributor-bio p-note">
             {{ content | safe }}
         </div>
     </div>
@@ -45,7 +46,8 @@ layout: base.njk
             {% set namedPosts = collections.posts | postsNamedForContributor(contributorName) %}
             
             {% for post in namedPosts %}
-            <article class="col-md-4 p-3">
+            <article class="col-md-4 p-3 h-entry">
+            {% include "partials/hentry-meta.njk" %}
                 <div class="img-post-list">
                     <a href="{{ post.url }}" title="{{ post.data.title }}">
                         <img class="img-fluid mb-4 post-list-image rounded" width="100%" 
@@ -54,9 +56,9 @@ layout: base.njk
                     </a>
                     <a href="{{ post.url }}" class="text-decoration-none">
                         <p class="fw-semibold  mb-1">{{ post.data.categories[0] | default('Article') }}</p>
-                        <h4 class="fw-bold">{{ post.data.title }}</h4>
+                        <h4 class="fw-bold p-name">{{ post.data.title }}</h4>
                         {% if post.data.description %}
-                            <div class="post-list-text text-muted small">{{ post.data.description | truncate(100) }}</div>
+                            <div class="post-list-text text-muted small p-summary">{{ post.data.description | truncate(100) }}</div>
                         {% endif %}
                     </a>
                 </div>

@@ -6,6 +6,7 @@ locale: en_US
 email: carlraschke@gmail.com
 formspree_id: 
 publisher: "Whitestone Publications"
+publisher_name: "The Whitestone Foundation"
 standard_site:
   enabled: true
   did: "did:plc:e24okfpxr7ctcbmruijop5gp"
