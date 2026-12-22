@@ -1,4 +1,4 @@
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import markdownIt from "markdown-it";
 import markdownItFootnote from "markdown-it-footnote";
 import markdownItAnchor from "markdown-it-anchor";
@@ -10,6 +10,12 @@ import pluginFilters from "./_config/filters.js";
 import yaml from "js-yaml";
 
 export default function (eleventyConfig) {
+  // Pages without a date take it from Git. The default is when the file was created on disk,
+  // which in a GitHub build is the build time, so every such page changed on every deploy.
+  eleventyConfig.addDateParsing(function (date) {
+    const file = this.page.inputPath;
+    if (!date && !/\d{4}-\d{2}-\d{2}/.test(file) && existsSync(file)) return "git Last Modified";
+  });
   const isFastBuild = process.env.FAST_BUILD === "1" || false;
 
   // Plugins

@@ -54,7 +54,7 @@ export default function(eleventyConfig) {
     });
 
     eleventyConfig.addFilter("isoDate", (dateObj) => {
-        return DateTime.fromJSDate(dateObj, { zone: "utc" }).toISO();
+        return DateTime.fromJSDate(new Date(dateObj), { zone: "utc" }).toISO();
     });
 
     eleventyConfig.addFilter("dateTimeFull", (dateInput, zone = "utc") => {
