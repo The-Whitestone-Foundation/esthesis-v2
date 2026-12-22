@@ -44,7 +44,7 @@ jobs:
         run: |
           python3 scripts/xmit/release.py esthesis.org
           python3 scripts/xmit/prepare.py _xmit/esthesis.org
-          python3 scripts/xmit/route.py https://whitestone-oai-pmh.editor-jcrt.workers.dev _xmit/esthesis.org
+          python3 scripts/xmit/route.py https://oai.thewhitestonefoundation.org _xmit/esthesis.org
           test "$(grep -c '^\[\[redirects\]\]' _xmit/esthesis.org/xmit.toml)" -ge 1884
 
       # xmit takes about 24 requests at a time and answers 503 to the rest; a large upload sends more
