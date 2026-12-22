@@ -1,6 +1,7 @@
 _site/
 node_modules/
 scripts/*
+!scripts/xmit/
 !scripts/build-sequoia-content.mjs
 .sequoia/content/
 .DS_Store
@@ -8,3 +9,4 @@ scripts/*
 .env
 *.sh
 _data/logs/
+_xmit/
