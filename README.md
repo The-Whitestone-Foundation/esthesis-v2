@@ -1,4 +1,5 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/3336cd95-9dec-4824-9061-b0b0ed9c5e8d/deploy-status)](https://app.netlify.com/projects/esthesis/deploys)
+[![Deploy to xmit](https://github.com/The-Whitestone-Foundation/esthesis-v2/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/The-Whitestone-Foundation/esthesis-v2/actions/workflows/xmit-deploy.yml)
 # esthesis.org
 
 
