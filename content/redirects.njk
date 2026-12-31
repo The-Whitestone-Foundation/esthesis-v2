@@ -17,6 +17,11 @@ eleventyExcludeFromCollections: true
 /images/docs/images/wp-content/uploads/*.csv  /docs/images/wp-content/uploads/:splat  301
 /images/docs/images/wp-content/uploads/*.zip  /docs/images/wp-content/uploads/:splat  301
 
+# Contributor name change (xmit serves 302 rules as 307, its only temporary redirect)
+/contributor/george-elerick/ /contributor/jordan-bridger/ 302
+/contributor/george-elerick /contributor/jordan-bridger/ 302
+/images/wp-content/uploads/2016/08/Elerick.jpeg /images/wp-content/uploads/2016/08/Jordan-Bridger.jpeg 302
+
 # Uploads: images (fallback)
 /images/wp-content/uploads/*      /images/wp-content/uploads/:splat 301
 
