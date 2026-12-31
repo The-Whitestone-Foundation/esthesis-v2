@@ -1,7 +1,7 @@
 ---
-title: "Is The Academy A Place for “Idiots”? (George Elerick)"
+title: "Is The Academy A Place for “Idiots”? (Jordan Bridger)"
 date: 2016-08-29T23:01:21+00:00
-author: "George Elerick"
+author: "Jordan Bridger"
 permalink: /is-the-academy-a-place-for-idiots/
 image: /images/wp-content/uploads/2016/08/terror-from-darwins-expressions-of-emotions-of-man-and-animals-1872-public-domain-image-expired-copyright-commons-wikimedia-org.jpg
 description: "The U.S. economic and social model is associated with substantial levels of social exclusion, including high levels of income inequality, high relative and"
@@ -73,4 +73,4 @@ The challenge is to progress in the name of progression. A progression that lies
 
 ---
 
-*George Elerick is an author, speaker and activist. He has spent time living in India developing civil rights, gender equality and religious solidarity. He tours university campuses speaking onsome of the following topics: cultural theory, philosophy, theology, gender equality, justice and psychoanalysis. He also has a consultancy business with his wife called Cross CultureConsultancy that aims to be part think-tank, part-practical resource agency, and part on-the-ground support. He is the author of Jesus Bootlegged. You can find him on Facebook ([www.facebook.com/lovechanges](https://www.facebook.com/lovechanges)) or on Twitter at [www.twitter.com/atravelersnote](https://www.twitter.com/atravelersnote)).**Originally published June 6, 2014. Copyright GLOBAL ART & IDEAS NEXUS.**
+*Jordan Bridger is an author, speaker and activist. He has spent time living in India developing civil rights, gender equality and religious solidarity. He tours university campuses speaking onsome of the following topics: cultural theory, philosophy, theology, gender equality, justice and psychoanalysis. He also has a consultancy business with his wife called Cross CultureConsultancy that aims to be part think-tank, part-practical resource agency, and part on-the-ground support. He is the author of Jesus Bootlegged. You can find him on Facebook ([www.facebook.com/lovechanges](https://www.facebook.com/lovechanges)) or on Twitter at [www.twitter.com/atravelersnote](https://www.twitter.com/atravelersnote)).**Originally published June 6, 2014. Copyright GLOBAL ART & IDEAS NEXUS.**
