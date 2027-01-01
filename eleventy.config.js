@@ -3,7 +3,7 @@ import markdownIt from "markdown-it";
 import markdownItFootnote from "markdown-it-footnote";
 import markdownItAnchor from "markdown-it-anchor";
 import markdownItAttrs from "markdown-it-attrs";
-import toc from "eleventy-plugin-toc";
+import toc from "./_config/toc.js";
 import pluginNavigation from "@11ty/eleventy-navigation";
 import pluginSyntaxHighlight from "@11ty/eleventy-plugin-syntaxhighlight";
 import pluginFilters from "./_config/filters.js";
@@ -19,11 +19,7 @@ export default function (eleventyConfig) {
   const isFastBuild = process.env.FAST_BUILD === "1" || false;
 
   // Plugins
-  eleventyConfig.addPlugin(toc, {
-    tags: ['h2', 'h3', 'h4', 'h5'],
-    wrapper: 'div',
-    wrapperClass: 'list-group'
-  });
+  eleventyConfig.addFilter("toc", toc);
   eleventyConfig.addPlugin(pluginSyntaxHighlight, { preAttributes: { tabindex: 0 } });
   eleventyConfig.addPlugin(pluginNavigation);
   eleventyConfig.addPlugin(pluginFilters);
